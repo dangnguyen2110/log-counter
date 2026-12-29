@@ -1,46 +1,52 @@
 # Log Counter
 
-Version 2 reads log levels from `logs.txt` and counts each level until it reaches the end of the file. It processes one line at a time, so it doesn't need to hold the entire file in memory.
+Log Counter v2.1.0 reads `logs.txt` one line at a time and counts `INFO`, `WARN`, and `ERROR` entries. The report also shows how many lines failed validation and how many lines the program read in total.
 
 ## Run locally
 
-You'll need Python 3.6 or later. No third-party packages are required.
+Use Python 3.7 or later for the report order shown below. No third-party packages are required.
 
-If you already have the project, open a terminal in the project directory. Otherwise, clone it with Git first.
+If you need a local copy, clone the repository with Git.
 
 ```bash
 git clone https://github.com/dangnguyen2110/log-counter.git
 cd log-counter
 ```
 
-Run the program from the directory containing `logs.txt`.
+Run the program from the project directory so it can find `logs.txt`.
 
 ```bash
 python3 main.py
 ```
 
-The included sample produces this summary.
+## Sample report
+
+The included `logs.txt` contains ten recognized labels and two lines that say `HELLO`.
 
 ```text
 INFO: 4
 WARN: 3
 ERROR: 3
+INVALID: 2
+TOTAL: 12
 ```
 
 ## Use your own data
 
-Replace the contents of `logs.txt` with one label per line. For example,
+Put one label per line in `logs.txt`. The program trims whitespace from both ends of each line before checking the label. Matching is case-sensitive.
 
-```text
-INFO
-WARN
-INFO
-ERROR
-```
+| Input line | Counted as |
+| --- | --- |
+| `INFO` with surrounding spaces | INFO |
+| `WARN` | WARN |
+| `ERROR` | ERROR |
+| `info`, `WARNING`, or any unknown label | INVALID |
+| A blank line or a line containing only spaces | INVALID |
+| `ERROR Database unavailable` | INVALID |
 
-The program removes leading and trailing whitespace, then matches each line against `INFO`, `WARN`, or `ERROR`. It skips blank lines and unrecognized labels such as `WARNING` and `info`. A line containing a timestamp or message is also skipped.
+Every line contributes to exactly one category. `TOTAL` includes invalid lines.
 
 ## Empty or missing files
 
-- An empty file produces three zero counts. So does a file with no recognized labels.
-- If `logs.txt` is missing, the program prints an error and skips the summary. Check the filename and run `pwd` to confirm your terminal is in the project directory.
+- An empty file produces five zero counts.
+- If the file is missing, the program prints an error and skips the report. Run `pwd` to check the current directory and confirm that it contains `logs.txt`.
