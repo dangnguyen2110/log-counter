@@ -50,3 +50,29 @@ Every line contributes to exactly one category. `TOTAL` includes invalid lines.
 
 - An empty file produces five zero counts.
 - If the file is missing, the program prints an error and skips the report. Run `pwd` to check the current directory and confirm that it contains `logs.txt`.
+
+## Run the tests
+
+The test suite uses pytest. From the project directory on macOS or Linux, create a virtual environment and install the pinned development dependencies. The tests have been verified with Python 3.15.2.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements-dev.txt
+python3 -m pytest -v
+```
+
+If the environment is already active and dependencies are installed, run just the last command.
+
+The five cases in `test_main.py` check valid labels, empty input, invalid labels, mixed labels, and surrounding whitespace. Each case passes a list directly to `count_logs()`, so testing leaves `logs.txt` untouched.
+
+## Reuse the counter
+
+Importing `main` leaves file handling to the caller. Pass any iterable of strings to `count_logs()` to get a dictionary, then call `print_report()` if you want a terminal summary.
+
+```python
+from main import count_logs, print_report
+
+counts = count_logs(["INFO", "WARN", "INFO"])
+print_report(counts)
+```
