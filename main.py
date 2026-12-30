@@ -19,7 +19,6 @@ def print_report(log_counts):
         print(f"{log_level}: {count}")
     print(f"TOTAL: {sum(log_counts.values())}")
 
-
 def main():
     try:
         with open("logs.txt", "r") as file:
